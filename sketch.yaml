@@ -1,0 +1,3 @@
+default_fqbn: SparkFun:avr:promicro:cpu=8MHzatmega32U4
+default_port: /dev/ttyACM0
+baud_rate: 9600
