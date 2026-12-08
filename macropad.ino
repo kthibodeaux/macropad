@@ -28,7 +28,7 @@ bool autoClicking = false;
 unsigned long nextAutoClickAt = 0;
 
 void scheduleNextAutoClick() {
-  nextAutoClickAt = millis() + random(3500, 4000);
+  nextAutoClickAt = millis() + random(4500, 5000);
 }
 
 void handleButton1Press() {
