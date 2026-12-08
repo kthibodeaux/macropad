@@ -1,3 +1,16 @@
 default_fqbn: SparkFun:avr:promicro:cpu=8MHzatmega32U4
-default_port: /dev/ttyACM0
+default_port: /dev/ttyACM2
 baud_rate: 9600
+default_profile: promicro
+
+profiles:
+  promicro:
+    fqbn: SparkFun:avr:promicro:cpu=8MHzatmega32U4
+    platforms:
+      - platform: SparkFun:avr (1.1.13)
+        platform_index_url: https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/IDE_Board_Manager/package_sparkfun_index.json
+      - platform: arduino:avr (1.8.8)
+    libraries:
+      - EasyButton (2.0.3)
+      - Keyboard (1.0.7)
+      - Mouse (1.0.1)

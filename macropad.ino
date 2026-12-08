@@ -24,6 +24,13 @@ EasyButton button_9(BUTTON_9_PIN);
 
 bool mousePressed = false;
 
+bool autoClicking = false;
+unsigned long nextAutoClickAt = 0;
+
+void scheduleNextAutoClick() {
+  nextAutoClickAt = millis() + random(3200, 3501);
+}
+
 void handleButton1Press() {
   if (mousePressed) {
     Mouse.release(MOUSE_LEFT);
@@ -41,6 +48,10 @@ void handleButton2Press() {
 }
 
 void handleButton3Press() {
+  autoClicking = !autoClicking;
+  if (autoClicking) {
+    scheduleNextAutoClick();
+  }
 }
 
 void handleButton4Press() {
@@ -62,6 +73,7 @@ void handleButton9Press() {
 }
 
 void setup() {
+  randomSeed(analogRead(A0));
   Keyboard.begin();
   Mouse.begin();
   button_1.begin();
@@ -94,4 +106,9 @@ void loop() {
   button_7.read();
   button_8.read();
   button_9.read();
+
+  if (autoClicking && (long)(millis() - nextAutoClickAt) >= 0) {
+    Mouse.click(MOUSE_LEFT);
+    scheduleNextAutoClick();
+  }
 }
